@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ryan Chain Miner</title>
+    <style>
+        body { background-color: #000; color: white; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+        #login-screen { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; width: 100%; position: fixed; top: 0; left: 0; background-color: #000; z-index: 100; }
+        #app-screen { display: none; width: 100%; max-width: 450px; padding: 20px; box-sizing: border-box; }
+        .logo-container { text-align: center; margin-bottom: 20px; }
+        .app-logo { width: 80px; height: 80px; border-radius: 50%; border: 2px solid #ff0000; background: #1a1a1a; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: bold; color: #ff0000; margin: 0 auto; }
+        .app-title { color: #ff0000; font-size: 24px; font-weight: bold; margin-top: 10px; letter-spacing: 1px; }
+        .header { display: flex; justify-content: space-between; align-items: center; background: #111; padding: 15px; border-radius: 15px; border: 1px solid #333; margin-bottom: 20px; }
+        .user-info h3 { margin: 0; font-size: 16px; color: #ccc; }
+        .user-info h2 { margin: 5px 0 0 0; font-size: 18px; }
+        .user-info p { margin: 5px 0 0 0; font-size: 14px; color: #ff0000; }
+        .profile-pic { width: 50px; height: 50px; background-color: #333; border-radius: 50%; border: 2px solid #ff0000; }
+        .balance-card { text-align: center; margin-bottom: 25px; }
+        .balance-amount { font-size: 42px; font-weight: bold; }
+        .currency { font-size: 18px; color: #ff0000; }
+        .actions-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 30px; }
+        .action-btn { background: #111; border: 1px solid #ff0000; border-radius: 10px; padding: 12px 5px; display: flex; flex-direction: column; align-items: center; cursor: pointer; text-decoration: none; color: white; }
+        .action-icon { font-size: 20px; margin-bottom: 5px; }
+        .action-text { font-size: 12px; }
+        .mining-section { text-align: center; margin-bottom: 30px; }
+        .claim-btn { background: linear-gradient(45deg, #ff0000, #990000); color: white; border: none; padding: 15px 40px; font-size: 20px; font-weight: bold; border-radius: 30px; cursor: pointer; width: 80%; }
+        .timer { margin-top: 10px; color: #888; font-size: 14px; }
+        .stats-section { background: #111; padding: 20px; border-radius: 15px; border-top: 2px solid #ff0000; }
+        .stats-header { color: #ff0000; margin-top: 0; border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 15px; }
+        .stat-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 15px; }
+    </style>
+</head>
+<body><div id="login-screen">
+    <div class="logo-container">
+        <div class="app-logo">R</div>
+        <div class="app-title">RYAN CHAIN</div>
+    </div><div id="g_id_onload" data-client_id="509232435600-77fgj2219jjl6rp7h408ohverno69vev.apps.googleusercontent.com" data-auto_prompt="false"></div>
+<div class="g_id_signin" data-type="standard" data-size="large" data-theme="filled_black"></div>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+
+</div><div id="app-screen">
+    <div class="logo-container" style="margin-bottom: 10px;">
+        <div class="app-title">RYAN CHAIN</div>
+    </div><div class="header">
+    <div class="user-info">
+        <h3 id="greeting">Good Evening</h3>
+        <h2 id="username">User Name</h2>
+        <p>🇵🇰 Pakistan</p>
+    </div>
+    <div class="profile-pic" id="profilePic"></div>
+</div>
+
+<div class="balance-card">
+    <div class="balance-amount" id="balance">0.00</div>
+    <div class="currency">RYN Tokens</div>
+</div>
+
+<div class="mining-section">
+    <button class="claim-btn" id="claimBtn" onclick="claimTokens()">CLAIM 0.5 RYN</button>
+    <div class="timer" id="timerText">Next claim available now</div>
+</div>
+
+<div class="actions-grid">
+    <div class="action-btn"><span class="action-icon">📤</span><span class="action-text">Send</span></div>
+    <div class="action-btn"><span class="action-icon">📥</span><span class="action-text">Receive</span></div>
+    <a class="action-btn" href="kyc.html"><span class="action-icon">🪪</span><span class="action-text">KYC</span></a>
+</div>
+
+<div class="stats-section">
+    <h3 class="stats-header">Your Stats</h3>
+    <div class="stat-row"><span>Total Referrals:</span><span style="color:#ff0000;font-weight:bold;">0</span></div>
+    <div class="stat-row"><span>Mining Rate:</span><span>0.5 RYN / Day</span></div>
+    <div class="stat-row"><span>Account Status:</span><span style="color:#00ff00;">Active</span></div>
+</div>
+
+</div><script>
+function setGreeting(){const h=new Date().getHours();const g=document.getElementById('greeting');if(h<12)g.innerText='Good Morning';else if(h<18)g.innerText='Good Afternoon';else g.innerText='Good Evening';}
+
+let balance=0.0;let canClaim=true;
+function claimTokens(){if(canClaim){balance+=0.5;document.getElementById('balance').innerText=balance.toFixed(2);document.getElementById('claimBtn').innerText='MINING...';canClaim=false;document.getElementById('timerText').innerText='Come back tomorrow!';alert('0.5 RYN added');}else alert('Already claimed');}
+
+window.onGoogleLibraryLoad=function(){google.accounts.id.initialize({client_id:'509232435600-77fgj2219jjl6rp7h408ohverno69vev.apps.googleusercontent.com',callback:handleCredentialResponse});google.accounts.id.renderButton(document.querySelector('.g_id_signin'),{theme:'filled_black',size:'large'});}
+
+function handleCredentialResponse(response){const base64Url=response.credential.split('.')[1];const base64=base64Url.replace(/-/g,'+').replace(/_/g,'/');const jsonPayload=decodeURIComponent(atob(base64).split('').map(c=>'%' + ('00'+c.charCodeAt(0).toString(16)).slice(-2)).join(''));const user=JSON.parse(jsonPayload);document.getElementById('login-screen').style.display='none';document.getElementById('app-screen').style.display='block';document.getElementById('username').innerText=user.name;setGreeting();if(user.picture){document.getElementById('profilePic').style.backgroundImage=`url(${user.picture})`;document.getElementById('profilePic').style.backgroundSize='cover';}}
+
+setGreeting();
+</script></body>
+</html>
